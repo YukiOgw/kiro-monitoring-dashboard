@@ -1,0 +1,58 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Kiro ユーザーアクティビティ ダッシュボード</title>
+  <link rel="stylesheet" href="style.css">
+  <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.7/dist/chart.umd.min.js"></script>
+</head>
+<body>
+  <div class="container">
+    <h1>Kiro ユーザーアクティビティ ダッシュボード</h1>
+
+    <div class="controls">
+      <div class="control-group">
+        <label for="startDate">開始日</label>
+        <input type="date" id="startDate">
+      </div>
+      <div class="control-group">
+        <label for="endDate">終了日</label>
+        <input type="date" id="endDate">
+      </div>
+      <div class="control-group">
+        <label for="chartType">グラフ種別</label>
+        <select id="chartType">
+          <option value="line">折れ線グラフ</option>
+          <option value="bar">棒グラフ</option>
+        </select>
+      </div>
+      <button id="fetchBtn" onclick="fetchData()">データ取得</button>
+    </div>
+
+    <div class="chart-container">
+      <canvas id="creditsChart"></canvas>
+    </div>
+
+    <div class="table-container">
+      <h2>詳細データ</h2>
+      <table id="dataTable">
+        <thead>
+          <tr>
+            <th>日付</th>
+            <th>ユーザー</th>
+            <th>クライアント種別</th>
+            <th>プラン</th>
+            <th>クレジット消費量</th>
+            <th>メッセージ数</th>
+            <th>会話数</th>
+          </tr>
+        </thead>
+        <tbody></tbody>
+      </table>
+    </div>
+  </div>
+
+  <script src="app.js"></script>
+</body>
+</html>
